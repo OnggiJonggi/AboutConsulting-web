@@ -1,5 +1,136 @@
----DB---
-LIKE 예약어의 이스케이프 문자 : /
+================================================================================
+                        AboutConsulting-web 개발 규칙
+================================================================================
 
----기타---
-DB내부 식별 번호를 클라이언트에 노출할 때 CryptoComponent의 암호화 메서드 사용하기
+1. 패키지 및 계층 구조
+--------------------------------------------------------------------------------
+- 도메인 중심 패키징 구조를 따른다. (기본 패키지: com.ax)
+  * com.ax.member           : 회원 계정, 로그인, 권한/상태 관리
+  * com.ax.student          : 학생 프로필, 목표 대학, AI 분석 연동
+    - com.ax.student.record : 생활기록부 업로드 및 비동기 AI 분석
+    - com.ax.student.mock   : 모의고사 성적표 업로드 및 조회
+  * com.ax.school           : 학교 DB 조회 및 NEIS 공공데이터 API 연동
+  * com.ax.consultant       : 컨설턴트 조회 및 컨설턴트-학생 배정
+    - com.ax.consultant.org : 컨설턴트 소속(기관) 관리 및 배정
+  * com.ax.global           : 도메인 공통 모듈
+    - common                : 페이징, 검색어 소독, PDF 분할, MVC 설정
+    - exception             : 전역 예외 처리, ErrorCodeEnum, ErrorResponse
+    - file (+ component)    : AWS S3 연동, 파일 메타데이터 및 감사 로그
+    - security (+ role)     : Spring Security, AES-128 암호화, 커스텀 인가 AOP/Resolver
+  * legacy                  : 미사용 레거시 코드 격리 (pom.xml에서 컴파일 제외)
+
+
+2. 클래스 및 네이밍 규칙
+--------------------------------------------------------------------------------
+- Controller 분리
+  * <도메인>Controller    : @Controller. Thymeleaf 페이지 및 Fragment(... :: content) 반환, 폼 POST 처리
+  * <도메인>ApiController : @RestController. /api/<도메인> 경로에서 JSON/데이터 응답(ResponseEntity<T>)
+- 계층별 클래스 접미사
+  * Service   : 비즈니스 로직 및 트랜잭션(@Transactional) 경계
+  * Mapper    : MyBatis 인터페이스 (매핑 XML은 src/main/resources/mappers/<도메인>Mapper.xml)
+  * Component : 도메인 독립적인 공통 유틸/외부 API 연동 (CryptoComponent, FileComponent 등)
+  * Enum      : 상태값, 권한, 에러 코드 등 열거형 (생성자는 private으로 명시적 작성)
+  * Regexp    : 유효성 검사용 정규식 및 최대 길이 상수 모음 (private 생성자로 인스턴스화 차단)
+- VO 작성 규칙
+  * 도메인별 <도메인>VO 클래스 내부에 용도별 static 중첩 클래스(Insert, Update, Detail, Search 등)로 관리한다.
+  * 클라이언트에 노출되면 안 되는 내부 PK 필드는 @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)를 부여한다.
+
+
+3. 보안 및 인증/인가 규칙
+--------------------------------------------------------------------------------
+- 내부 식별번호(DB PK) 암호화 (IDOR 방어)
+  * DB 내부 식별번호를 클라이언트에 노출할 때는 반드시 CryptoComponent.encrypt()로 AES-128(CBC + Random IV, Base64 URL-safe) 암호화하여 enc<이름>No 필드에 담아 반환한다.
+  * 암호화 후 원본 정수 식별번호 필드는 반드시 0으로 초기화하여 노출을 차단한다.
+  * 클라이언트로부터 전달받은 enc<이름>No는 Controller 계층에서 CryptoComponent.decrypt()로 복호화한 뒤 Service 계층에 정수형으로 전달한다.
+- 권한 체계 및 커스텀 인가 어노테이션
+  * SecurityConfig의 URL 설정은 anyRequest().permitAll()로 두고, 개별 컨트롤러 메서드 단위로 접근을 제어한다.
+  * 권한 서열 (RoleEnum 선언 순서가 우선순위):
+    SUPER_ADMIN > ADMIN > CONSULTANT_LEADER > CONSULTANT > STUDENT > VIEWER (+ Java 전용 NULL)
+  * @CanAccess(RoleEnum...) : CheckAccessAspect(AOP) 기반 엔드포인트 접근 제어 (미충족 시 403)
+  * @HasRole(RoleEnum...)   : HasRoleArgumentResolver를 통해 컨트롤러 파라미터(boolean)로 권한 보유 여부 주입 (내부 분기용)
+  * @ExtractRole            : ExtractRoleArgumentResolver를 통해 보유 권한 중 최상위 RoleEnum 1개 주입
+  * 단순 인증 여부 확인은 @PreAuthorize("isAuthenticated()")를 사용한다.
+- 관리자 계정 보호 정책
+  * SUPER_ADMIN 권한 부여/수정 금지
+  * 일반 ADMIN의 ADMIN 권한 부여 금지
+  * 본인 계정의 권한 및 상태값 수정 금지
+  * 관리자 계정의 회원 탈퇴 금지
+- 비밀번호 및 CSRF
+  * 비밀번호는 BCryptPasswordEncoder로 해싱 저장한다.
+  * Thymeleaf form(th:action) 및 AJAX 요청 헤더(X-CSRF-TOKEN)로 CSRF를 방어한다.
+
+
+4. 입력값 검증 및 소독(Sanitizing)
+--------------------------------------------------------------------------------
+- Bean Validation(@Valid)과 <도메인>Regexp 상수를 조합해 요청 필드를 검증한다.
+  * 뷰 폼 제출 시 BindingResult를 @Valid 파라미터 바로 뒤에 배치해 오류를 처리한다.
+- 검색어 소독
+  * LIKE 검색에 사용하는 문자열은 반드시 SanitizeComponent.searchKeyword(keyword, maxLength)를 거친다. (trim, 최대 길이 제한, /, %, _ 이스케이프)
+  * 일반 조회 문자열은 SanitizeComponent.searchKeywordNotLike(keyword, maxLength)를 사용한다.
+
+
+5. 페이징 규칙
+--------------------------------------------------------------------------------
+- 페이징 요청 VO는 SearchPageVO를 상속받아 page, startRow, endRow 계산을 공통화한다.
+  * 페이지 번호는 1 ~ PagingConstant.MAX_PAGE_SIZE 범위로 제한한다.
+- 페이징 응답은 SearchResultVO<T>로 감싸 목록(list) 및 블록 페이징 메타데이터(totalCount, totalPage, startPage, endPage, hasPrev, hasNext)를 반환한다.
+- 페이지당 데이터 수, 블록 크기, 최대 페이지 수는 src/main/resources/config/common.properties에서 관리하며 PagingConstant로 주입한다.
+
+
+6. 예외 처리 규칙
+--------------------------------------------------------------------------------
+- 비즈니스 예외는 CustomException(ErrorCodeEnum)으로 발생시킨다.
+- ErrorCodeEnum 코드 대역 규칙:
+  * 000번대 : 일반 비즈니스 / DB 처리 오류
+  * 100번대 : 권한 / 특수 제약 위반
+  * 200번대 : 외부 API / 기타 오류
+- 컨트롤러 유형별 예외 핸들러 분리:
+  * ApiExceptionHandler (@RestController 대상) : ErrorResponse JSON(timestamp, status, error, code, message) 반환
+  * GlobalExceptionHandler (@Controller 대상)  : response.sendError()로 에러 HTML 페이지(templates/error/*.html) 렌더링
+
+
+7. 데이터베이스 및 MyBatis 규칙
+--------------------------------------------------------------------------------
+- LIKE 예약어의 이스케이프 문자 : /
+  * 예) NAME LIKE '%' || #{name} || '%' ESCAPE '/'
+- MyBatis 설정 (src/main/resources/config/mybatis-config.xml)
+  * jdbcTypeForNull = NULL (Oracle NULL 바인딩 오류 방지)
+  * mapUnderscoreToCamelCase = true
+  * VO 내부 클래스는 <typeAliases>에 별칭을 등록해 Mapper XML에서 사용한다. (예: MemberVO$Detail -> MemberDetail)
+- Mapper XML 작성
+  * <resultMap>의 <id> 태그는 PK 컬럼에만 사용한다.
+  * 페이징 조회는 Oracle ROWNUM 3중 인라인 뷰(ROWNUM <= #{endRow}, RN >= #{startRow}) 패턴을 사용한다.
+- 데이터 삭제 및 계정 관리
+  * 회원/학생/소속 등 주요 엔티티는 물리 삭제 대신 STATUS = 'DELETED' 논리 삭제를 원칙으로 한다.
+  * DDL 계정(ABOUTCONSULTING)과 애플리케이션 실행용 DML 계정(AXC_DML)을 분리하고 시노님을 통해 접근한다.
+  * DB 초기화 스크립트는 doc/sql/ 폴더의 번호 순서대로 실행한다.
+
+
+8. 파일 업로드 및 AWS S3 규칙
+--------------------------------------------------------------------------------
+- Controller에서 MultipartFile을 FileDataVO로 변환해 Service에 전달하여 Service 계층의 웹 의존성을 분리한다.
+- 생기부/모의고사 PDF 업로드 시 확장자(.pdf)와 MIME 타입(application/pdf)을 모두 검증한다.
+- 파일 저장은 FileComponent.save(FileInfoVO.HandOver, Consumer<Integer> callback)을 사용한다.
+  * 처리 순서: 유효성 검증 -> 파일명 특수문자 이스케이프(FileNameEscapeEnum) -> UUID 파일명 생성 -> S3 업로드 -> FILE_INFO 저장 -> 매핑 테이블 저장(콜백) -> FILE_HISTORY 감사 로그 저장
+  * S3 저장 경로: <upload-path>/<RootSavePathEnum>/<yyyy/MM/dd>/<UUID>.<ext>
+- 파일 조회는 버킷을 비공개로 유지하고 FileComponent.getSavedUrl()을 통해 5분 유효 Presigned URL을 발급한다.
+  * InlineMimeTypeEnum에 포함된 형식은 Content-Disposition을 inline, 그 외는 attachment로 설정한다.
+
+
+9. 비동기 AI 분석 및 외부 API 규칙
+--------------------------------------------------------------------------------
+- @Async 비동기 분석 트리거 시 @Transactional 내부에서 직접 호출하지 않고, TransactionSynchronizationManager.registerSynchronization(afterCommit)을 사용해 DB 커밋 완료 직후 실행한다.
+- 비동기 메서드에는 MultipartFile/File 객체 대신 byte[] 형태로 파일 데이터를 전달한다.
+- 분석 작업 상태는 RecordStatusEnum / MockStatusEnum(READY -> ACTIVE / FAILED, 조회 전용 EMPTY)으로 관리하며, 비동기 예외 발생 시 catch 블록에서 상태를 FAILED로 갱신한다.
+- LLM 프롬프트 및 응답 JSON 스키마는 src/main/resources/prompt/ 경로의 텍스트 파일로 분리하고 AnalysisTypeEnum에서 로드한다.
+- 8단계 Gemini 분석 체이닝 시 직전 응답의 interactionId를 previous_interaction_id로 전달해 문맥을 유지한다.
+- NEIS 학교 검색 결과는 HttpSession에 임시 캐싱한 뒤 학교 등록 시 세션 데이터로 검증하고 즉시 제거한다.
+
+
+10. 환경 설정 및 템플릿 규칙
+--------------------------------------------------------------------------------
+- 환경별 설정은 application.properties의 spring.profiles.active(local 등)로 분리한다.
+- 민감 키(config/key.properties)와 공통 상수(config/common.properties)는 spring.config.import로 로드한다.
+  * .properties 파일은 값 뒤에 인라인 '#' 주석을 작성하지 않는다. (주석은 별도 줄에 작성)
+- Thymeleaf Fragment 참조 시 Linux/Windows OS 경로 호환을 위해 선행 슬래시 없이 상대 경로를 사용한다.
+  * 예) th:replace="~{common/fragment :: common}"

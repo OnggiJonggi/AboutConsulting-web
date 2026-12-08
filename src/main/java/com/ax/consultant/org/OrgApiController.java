@@ -94,7 +94,7 @@ public class OrgApiController {
 	@PutMapping("{encOrgNo}/name")
 	public ResponseEntity<Void> updateName(
 			@PathVariable String encOrgNo,
-			@Pattern(regexp=OrgRegexp.NAME_REGEXP, message="이름이 이상해용")
+			@Pattern(regexp=OrgRegexp.NAME_REGEXP, message="조직 이름 형식이 올바르지 않습니다")
 			@RequestParam String name) throws Exception{
 		
 		int orgNo = cryptoComponent.decrypt(encOrgNo);

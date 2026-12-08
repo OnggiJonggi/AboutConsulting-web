@@ -46,7 +46,7 @@ public class MemberController {
 	}
 
 	/**
-	 * 회원 가입 페이지로 가세요라
+	 * 회원 가입 페이지로 이동
 	 * 
 	 * 아이디 중복확인, 닉네임 중복확인 후 폼 제출
 	 */
@@ -157,16 +157,16 @@ public class MemberController {
 			HttpServletRequest request,
 			HttpServletResponse response) throws Exception {
 
-		// 누구세요
+		// 로그인 회원 식별번호 추출
 		int memberNo = cryptoComponent.decrypt(userDetails.getEncMemberNo());
 		
-		// 관리자 계정은 탈퇴가 안 되셔요
+		// 관리자 계정은 탈퇴 불가
 		if(hasRole) {
 			log.warn("관리자가 자신의 계정을 탈퇴하려 합니다. memberNo : "+memberNo);
 			throw new CustomException(ErrorCodeEnum.CANNOT_DELETE_ADMIN_ACCOUNT);
 		}
 		
-		// 가세요
+		// 회원 상태를 DELETED로 변경 및 로그아웃 처리
 		memberService.updateMemberStatus(memberNo, MemberStatusEnum.DELETED);
 		
 	    Authentication authentication = SecurityContextHolder.getContext().getAuthentication();

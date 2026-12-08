@@ -15,7 +15,7 @@ public class PdfComponent {
 	private static final int PAGE_LIMIT = 10;
 
 	/**
-	 * clova ocr은 pdf파일을 최대 10장까지만 분석하기에 동강동강 해야지요
+	 * Clova OCR은 PDF 파일을 최대 10페이지까지만 분석하므로 10페이지 단위로 분할
 	 */
 	public List<byte[]> splitPdf(byte[] pdfBytes) throws Exception {
 		List<byte[]> chunkBytesList = new ArrayList<>();

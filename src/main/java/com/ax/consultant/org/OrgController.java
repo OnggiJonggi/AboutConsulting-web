@@ -168,7 +168,7 @@ public class OrgController {
 			BindingResult bindingResult,
 			Model model) throws Exception{
 		
-		// 유효성 검사 실패하면 가세요라
+		// 유효성 검사 실패
 		if(bindingResult.hasErrors()) {
 			model.addAttribute("OrgInsert", new OrgVO.Insert());
 			return "org/register";
@@ -265,7 +265,7 @@ public class OrgController {
 			int conNo = cryptoComponent.decrypt(encConNo);
 			int orgNo = orgService.isBelong(conNo);
 			
-			// 배정 되어 있으면 가세요라
+			// 이미 배정된 경우 예외 처리
 			if(orgNo > 0) throw new CustomException(ErrorCodeEnum.ALREADY_CHARGED);
 			
 		} else {

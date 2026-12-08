@@ -27,7 +27,7 @@ public class MemberSecurityService implements UserDetailsService{
         MemberVO.Detail memberDetail = memberMapper.selectMemberById(userId);
         
         if (memberDetail == null)
-            throw new UsernameNotFoundException("그런 사람 없다는데요");
+            throw new UsernameNotFoundException("해당 회원을 찾을 수 없습니다");
 
         // memberNo암호화
         try {

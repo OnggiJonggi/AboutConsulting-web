@@ -108,13 +108,13 @@ public class RecordAsyncComponent {
 		} catch (Exception e) {
 			// 비동기 요청 작업 상태값 실패로 수정
 			e.printStackTrace();
-			log.info("비동기 요청 실 패! 이놈 때문임-> studentNo: {}, groupNo: {}", studentNo, groupNo);
+			log.info("비동기 생기부 분석 요청 실패 - studentNo: {}, groupNo: {}", studentNo, groupNo);
 			
 			int result = recordMapper.updateRecordStatus(RecordVO.GroupStatus.builder()
 					.groupNo(groupNo)
 					.status(RecordStatusEnum.FAILED.name()).build());
 			
-			if(result==0) log.warn("비동기 요청 작업 상태값 수정 대 실 패! 이놈 때문임-> studentNo: {}, groupNo: {}", studentNo, groupNo);
+			if(result==0) log.warn("비동기 분석 작업 상태값 수정 실패 - studentNo: {}, groupNo: {}", studentNo, groupNo);
 		}
 	}
 }

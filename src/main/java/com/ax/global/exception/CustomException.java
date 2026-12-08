@@ -3,7 +3,7 @@ package com.ax.global.exception;
 import lombok.Getter;
 
 /**
- * 이쁘고 깔끔하게 커스텀 예외 처리를 할꺼에요
+ * 커스텀 예외 처리 클래스
  */
 @Getter
 public class CustomException extends RuntimeException {

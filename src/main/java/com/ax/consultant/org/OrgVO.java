@@ -27,16 +27,16 @@ public class OrgVO {
 		@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
 		private int orgNo;
 		
-		@NotBlank(message="이름을 입력해주세용")
-		@Pattern(regexp=OrgRegexp.NAME_REGEXP, message="이름이 이상해용")
+		@NotBlank(message="조직 이름을 입력해 주세요")
+		@Pattern(regexp=OrgRegexp.NAME_REGEXP, message="조직 이름 형식이 올바르지 않습니다")
 		private String name;
 		
-		@NotBlank(message="리더는 필수에용")
+		@NotBlank(message="대표 컨설턴트는 필수입니다")
 		private String encLeaderNo;
 		private int leaderNo;
 		
 		// 소속될 컨설턴트
-		@NotEmpty(message="리더라도 있어야 해용")
+		@NotEmpty(message="소속 컨설턴트를 최소 1명 이상 선택해 주세요")
 		private Set<String> encConsultantNos;
 		private Set<Integer> consultantNos;
 	}

@@ -21,12 +21,12 @@ public class MemberVO {
 	@Getter
 	public static class Login{
 		
-		@NotBlank(message="아이디를 입력해라.")
-		@Pattern(regexp = MemberRegexp.ID_REGEXP, message="아이디가 이상해요.")
+		@NotBlank(message="아이디를 입력해 주세요.")
+		@Pattern(regexp = MemberRegexp.ID_REGEXP, message="아이디 형식이 올바르지 않습니다.")
 		private String userId;
 		
-		@NotBlank(message="비밀번호 입력해.")
-		@Pattern(regexp = MemberRegexp.PWD_REGEXP, message="비번 유효성에 안 맞잖아!")
+		@NotBlank(message="비밀번호를 입력해 주세요.")
+		@Pattern(regexp = MemberRegexp.PWD_REGEXP, message="비밀번호 형식이 올바르지 않습니다.")
 		private String userPwd;
 	}
 	
@@ -58,20 +58,20 @@ public class MemberVO {
 	public static class Insert{
 		private int memberNo;
 		
-		@NotBlank(message="아이디를 입력해라.")
-		@Pattern(regexp = MemberRegexp.ID_REGEXP, message="아이디가 이상해요.")
+		@NotBlank(message="아이디를 입력해 주세요.")
+		@Pattern(regexp = MemberRegexp.ID_REGEXP, message="아이디 형식이 올바르지 않습니다.")
 		private String userId;
 		
-		@NotBlank(message="비밀번호 입력해.")
-		@Pattern(regexp = MemberRegexp.PWD_REGEXP, message="비번 유효성에 안 맞잖아!")
+		@NotBlank(message="비밀번호를 입력해 주세요.")
+		@Pattern(regexp = MemberRegexp.PWD_REGEXP, message="비밀번호 형식이 올바르지 않습니다.")
 		private String userPwd;
 		
-		@NotBlank(message="이름없는 고객이 트리링크를 떠돈다.")
-		@Pattern(regexp = MemberRegexp.NAME_REGEXP, message="이름이 이상해요.")
+		@NotBlank(message="이름을 입력해 주세요.")
+		@Pattern(regexp = MemberRegexp.NAME_REGEXP, message="이름 형식이 올바르지 않습니다.")
 		private String name;
 		
-		@NotBlank(message="별명없는 고객이 트리링크를 떠돈다.")
-		@Pattern(regexp = MemberRegexp.NAME_REGEXP, message="제대로 된 별명 주세요.")
+		@NotBlank(message="별명을 입력해 주세요.")
+		@Pattern(regexp = MemberRegexp.NAME_REGEXP, message="별명 형식이 올바르지 않습니다.")
 		private String nickname;
 	}
 
@@ -101,18 +101,18 @@ public class MemberVO {
 		
 		private String encMemberNo;
 		
-		@Pattern(regexp = MemberRegexp.PWD_REGEXP, message="비번 유효성에 안 맞잖아!")
+		@Pattern(regexp = MemberRegexp.PWD_REGEXP, message="비밀번호 형식이 올바르지 않습니다.")
 		private String userPwd;
 		
-		@NotBlank(message="이름없는 고객이 트리링크를 떠돈다.")
-		@Pattern(regexp = MemberRegexp.NAME_REGEXP, message="이름이 이상해요.")
+		@NotBlank(message="이름을 입력해 주세요.")
+		@Pattern(regexp = MemberRegexp.NAME_REGEXP, message="이름 형식이 올바르지 않습니다.")
 		private String name;
 		
-		@NotBlank(message="별명없는 고객이 트리링크를 떠돈다.")
-		@Pattern(regexp = MemberRegexp.NAME_REGEXP, message="제대로 된 별명 주세요.")
+		@NotBlank(message="별명을 입력해 주세요.")
+		@Pattern(regexp = MemberRegexp.NAME_REGEXP, message="별명 형식이 올바르지 않습니다.")
 		private String nickname;
 		
-		@Pattern(regexp = MemberRegexp.PHONE_REGEXP, message="전화번호 이게 맞아요?")
+		@Pattern(regexp = MemberRegexp.PHONE_REGEXP, message="전화번호 형식이 올바르지 않습니다.")
 		private String phone;
 	}
 }

@@ -56,10 +56,10 @@ public class FileComponent {
 	 */
 	public String save(FileInfoVO.HandOver file, Consumer<Integer> callback) {
 		
-		// 파일 없으면 가세요
+		// 파일 누락 시 예외 처리
 		if (!file.isValid()) throw new CustomException(ErrorCodeEnum.REQUEST_FILE_NOT_FOUND);
 		
-		// 지금 몇 시에요?
+		// 현재 날짜 조회
 		LocalDateTime now = LocalDateTime.now();
 
 		// 저장 경로 만들기
@@ -70,7 +70,7 @@ public class FileComponent {
 		// 파일 이름 이스케이프
 		String originalName = FileNameEscapeEnum.escapeAll(file.getOriginalName());
 		
-		// 이름도 바꿔부러
+		// 저장용 파일명(UUID + 확장자) 생성
 		String changeName = UUID.randomUUID().toString()
 				+ file.getOriginalName().substring(file.getOriginalName().lastIndexOf("."));
 
@@ -127,7 +127,7 @@ public class FileComponent {
 
 	    String key = createPath(basic.getSavePath(), basic.getChangedName());
 
-	    // 브라우저에서 이 파일을 이르케 사용해줘요
+	    // 브라우저 파일 처리 방식(Content-Disposition) 설정
 	    String disposition = null;
 	    if (basic.getMime() != null && basic.getOriginalName() != null) {
 	    	

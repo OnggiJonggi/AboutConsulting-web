@@ -16,7 +16,7 @@ public enum AnalysisTypeEnum {
     PROJECT_RECOMMENDATION("prompt/recommendation/project_recommendation"),
     BOOK_RECOMMENDATION("prompt/recommendation/book_recommendation"),
     PARENT_STUDENT_MESSAGE("prompt/message/parent_student_message"),
-//    MOCK("gpt-4.1-mini", null) //TODO:모의고사 프롬프트 어디갓어
+//    MOCK("gpt-4.1-mini", null) // TODO: 모의고사 프롬프트 추가 필요
     ;
 
 	private final String systemPrompt;

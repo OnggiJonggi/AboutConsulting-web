@@ -35,12 +35,9 @@ public class SchoolApiService {
 	 * 나이스 교육정보포털 초/중/고 학교 데이터
 	 * https://open.neis.go.kr/portal/data/service/selectServicePage.do
 	 * 
-	 * 초중고 모두 검색하는 사소한 찐빠가 있는데
-	 * 고등학교만 검색하고, 필요한 필드 제공하는 api가 없어요.
-	 * 고등학교만 추출하려면 이름에서 '~고'형식만 찾아내는 방식이 있는데,
-	 * 가끔 '고'로 끝나지 않는 고등학교가 있어요
-	 * 아니면 suffix가 '~초', '~중'인 학교 때치때치해서 쓰던가
-	 * 근데 나중에 중학교도 서비스 추가한다니까 대충 쓰죠 걍
+	 * 초/중/고 모두 검색되는 제약이 있으나 고등학교만 필터링하면서 필요한 필드를 제공하는 API가 없음
+	 * 학교명 접미사('~고', '~초', '~중') 기준 필터링은 예외 케이스가 존재하며,
+	 * 추후 중학교 서비스 확장 가능성을 고려하여 전체 조회 결과를 그대로 사용
 	 */
 	public List<SchoolVO.Detail> getSchool(String schoolName) throws Exception {
 
@@ -81,12 +78,8 @@ public class SchoolApiService {
 	 * (미사용)
 	 * 공공데이터 전국대학별학과정보표준데이터
 	 * 
-	 * 대학교 검색도 고등학교 검색처럼 api로 구현하려고 했는데
-	 * 대학교 + 그 대학교에 개설된 학과
-	 * 이 두 가지를 동시에 추출하는 api가 없어요
-	 * 이 api가 둘 다 조회는 되는데
-	 * 검색어가 정확히 동일해야 조회되요(일부만 같아도 검색되는거 없음)
-	 * 그래서 내다버림 쓸모없는넘
+	 * 대학교와 개설 학과를 동시에 조회하기 위해 검토한 API이나,
+	 * 검색어가 정확히 일치해야만 조회(부분 일치 미지원)되는 제약으로 인해 미사용 처리
 	 */
 //	public List<SchoolVO.UnivDetail> getUniv(String univ, String major) throws Exception {
 //
@@ -119,9 +112,8 @@ public class SchoolApiService {
 //
 //	    if (response.getHeaders().getContentType().isCompatibleWith(MediaType.APPLICATION_XML)) {
 //	    	/* 
-//	    	 * 오류가 발생하면 json이 아닌 xml방식으로 와요.
-//	    	 * 그러니 xml을 파싱하도록 바꿔야 하는데
-//	    	 * 귀찮으니까 mime가 XML이다 = 404로 둘게요
+//	    	 * 오류 발생 시 JSON이 아닌 XML 형식으로 응답됨
+//	    	 * 별도 XML 파싱 대신 MIME 타입이 XML인 경우 404 예외로 처리
 //	    	 */
 //	        throw new ResponseStatusException(HttpStatus.NOT_FOUND);
 //	    }

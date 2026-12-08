@@ -129,7 +129,7 @@ public class MemberService{
 	@Transactional
 	public void updateMemberRole(int memberNo, RoleEnum role) {
 		
-		// 권한 지워버려
+		// 기존 권한 삭제
 		int deleteResult = memberMapper.deleteRole(memberNo);
 		if(deleteResult==0) throw new CustomException(ErrorCodeEnum.FAILED_DELETE_ROLE);
 		

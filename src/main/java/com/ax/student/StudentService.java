@@ -51,7 +51,7 @@ public class StudentService{
 //				String plainText = target.getUniv()+target.getMajor();
 //				String hmacText = hmacComponent.hashing(plainText);
 //				
-//				// 헉학교학과해싱값과hmac필드값이다르다니대체그게무슨소리니
+//				// HMAC 해싱값 불일치 시 예외 처리
 //				if(!hmacText.equals(target.getHmac()))
 //					throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
 //			}
@@ -129,7 +129,7 @@ public class StudentService{
 	 * 
 	 * 1. STUDENT 테이블 수정
 	 * 2. TARGET_INFO 테이블 삭제
-	 * 3. 목표 학교 / 학과 순위 중간이 비었으면 밀고 당기고
+	 * 3. 목표 학교 / 학과 순위 빈 구간 정렬
 	 * 4. TARGET_INFO 테이블 삽입
 	 */
 	public void updateStudent(StudentVO.Insert student) {

@@ -28,20 +28,20 @@ public class StudentVO {
 		@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
 		private int studentNo;
 		
-		@NotBlank(message="이름이 뭐에요")
-		@Pattern(regexp = StudentRegexp.NAME_REGEXP, message="이름이 뭐이래")
+		@NotBlank(message="학생 이름을 입력해 주세요")
+		@Pattern(regexp = StudentRegexp.NAME_REGEXP, message="학생 이름 형식이 올바르지 않습니다")
 		private String name;
 		
 		@Min(value = 1, message = "학년은 1 이상이어야 합니다")
 		@Max(value = StudentRegexp.GRADE_MAX, message = "학년은 3 이하이어야 합니다")
 		private Integer grade;
 		
-		@Min(value = 1, message = "학기는 1 이상이에요")
-		@Max(value = StudentRegexp.SEMESTER_MAX, message = "학기는 2 이하에요")
+		@Min(value = 1, message = "학기는 1 이상이어야 합니다")
+		@Max(value = StudentRegexp.SEMESTER_MAX, message = "학기는 2 이하입니다")
 		private Integer semester;
 		
-		@NotBlank(message="계열이 뭐에요")
-		@Pattern(regexp = StudentRegexp.TRACK_REGEXP, message="계열이 왜이래")
+		@NotBlank(message="계열을 입력해 주세요")
+		@Pattern(regexp = StudentRegexp.TRACK_REGEXP, message="계열 형식이 올바르지 않습니다")
 		private String track;
 		
 		private int schoolCode;

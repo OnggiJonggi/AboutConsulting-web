@@ -14,7 +14,7 @@ public class SanitizeComponent {
 	 * 클라이언트에서 DB로 LIKE문법을 사용하는 조회를 할 때 사용
 	 * 
 	 * 1. trim()
-	 * 2. 최대 길이 제한 - 엄청난 길이의 쿼리스트링으로 DB괴롭히기 멈춰!
+	 * 2. 최대 길이 제한 - 과도한 길이의 쿼리스트링으로 인한 DB 부하 방지
 	 * 3. LIKE예약어(%,_) 이스케이프
 	 * 
 	 * @param 검색 문자열
@@ -23,13 +23,13 @@ public class SanitizeComponent {
 	 */
 	public String searchKeyword(String keyword, int maxLength) {
 		
-		// 없으면 가라
+		// null인 경우 반환
 		if (keyword == null) return null;
 
 		// trim()
 		keyword = keyword.trim();
 
-		// 길면 잘라
+		// 최대 길이 초과 시 절단
 		if (keyword.length() > maxLength)
 			keyword = keyword.substring(0, maxLength);
 
@@ -57,13 +57,13 @@ public class SanitizeComponent {
 	 */
 	public String searchKeywordNotLike(String keyword, int maxLength) {
 		
-		// 없으면 가라
+		// null인 경우 반환
 		if (keyword == null) return null;
 		
 		// trim()
 		keyword = keyword.trim();
 		
-		// 길면 잘라
+		// 최대 길이 초과 시 절단
 		if (keyword.length() > maxLength)
 			keyword = keyword.substring(0, maxLength);
 		

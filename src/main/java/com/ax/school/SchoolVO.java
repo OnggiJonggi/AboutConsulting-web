@@ -21,27 +21,27 @@ public class SchoolVO {
 	@Data
 	public static class Insert{
 		
-		@NotBlank(message="코드가 뭐에요")
+		@NotBlank(message="학교 코드를 입력해 주세요")
 		private String schoolCode;
 		
-		@NotBlank(message="이름이?")
-		@Pattern(regexp = SchoolRegexp.NAME_REGEXP, message="이름이 이상해요")
+		@NotBlank(message="학교 이름을 입력해 주세요")
+		@Pattern(regexp = SchoolRegexp.NAME_REGEXP, message="학교 이름 형식이 올바르지 않습니다")
 		private String name;
 		
-		@NotBlank(message="어디니?")
-		@Pattern(regexp = SchoolRegexp.PROVINCE_REGEXP, message="주소가 이상해요")
+		@NotBlank(message="시/도를 입력해 주세요")
+		@Pattern(regexp = SchoolRegexp.PROVINCE_REGEXP, message="주소 형식이 올바르지 않습니다")
 		private String sido;
 		
-		@Pattern(regexp = SchoolRegexp.PROVINCE_REGEXP, message="주소가 이상해요")
+		@Pattern(regexp = SchoolRegexp.PROVINCE_REGEXP, message="주소 형식이 올바르지 않습니다")
 		private String sigungu;
 		
-		@Pattern(regexp = SchoolRegexp.COEDUCATION_REGEXP, message="공학 여부가 이상해요")
+		@Pattern(regexp = SchoolRegexp.COEDUCATION_REGEXP, message="남녀공학 여부 형식이 올바르지 않습니다")
 		private String coeducation;
 		
-		@Pattern(regexp = SchoolRegexp.SPECIALIZED_REGEXP, message="전문학교인가요?")
+		@Pattern(regexp = SchoolRegexp.SPECIALIZED_REGEXP, message="특성화고 구분 형식이 올바르지 않습니다")
 		private String specialized;
 		
-		@Pattern(regexp = SchoolRegexp.SPECIALIZED_TYPE_REGEXP, message="전문학교인가요?")
+		@Pattern(regexp = SchoolRegexp.SPECIALIZED_TYPE_REGEXP, message="특성화고 계열 형식이 올바르지 않습니다")
 		private String specializedType;
 		
 		

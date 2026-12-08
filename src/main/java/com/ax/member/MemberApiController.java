@@ -110,19 +110,19 @@ public class MemberApiController {
 		// 수정 회원 식별번호
 		int myMemberNo = cryptoComponent.decrypt(userDetails.getEncMemberNo());
 		
-		// 최고 관리자 권한은 죽었다 깨어나도 떽! 이야.
+		// 최고 관리자 권한 부여 금지
 		if(role==RoleEnum.SUPER_ADMIN) {
 			log.warn("최고 관리자 권한 생성 시도 발견 memberNo : {}", myMemberNo);
 			throw new CustomException(ErrorCodeEnum.CANNOT_CREATE_SUPER_ADMIN);
 		}
 		
-		// 감히 어딜 관리자 따위가 새로운 관리자를 만드려 하는가
+		// 일반 관리자의 관리자 권한 부여 금지
 		if(role==RoleEnum.ADMIN && hasRole) {
 			log.warn("관리자 권한 생성 시도 발견 memberNo : {}", myMemberNo);
 			throw new CustomException(ErrorCodeEnum.CANNOT_CREATE_ADMIN);
 		}
 		
-		// 자추는 추하지;;
+		// 본인 계정 권한 수정 금지
 		if(myMemberNo==memberNo) {
 			log.warn("자신의 권한을 바꾸려 시도합니다 memberNo : {}", myMemberNo);
 			throw new CustomException(ErrorCodeEnum.CANNOT_CREATE_ADMIN);
@@ -162,7 +162,7 @@ public class MemberApiController {
 			throw new CustomException(ErrorCodeEnum.CANNOT_UPDATE_MY_STATUS);
 		}
 		
-		// 실시!
+		// 상태값 변경 처리
 		memberService.updateMemberStatus(memberNo, status);
 		
 		return ResponseEntity.ok().build();

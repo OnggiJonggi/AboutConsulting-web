@@ -15,16 +15,16 @@ public class TargetInfoVO {
 	@NoArgsConstructor
 	@Data
 	public static class Insert{
-		@NotBlank(message="대학이 없어요")
-		@Pattern(regexp = StudentRegexp.TARGET_UNIV_REGEXP, message="대학 이름이 이상해요")
+		@NotBlank(message="목표 대학을 입력해 주세요")
+		@Pattern(regexp = StudentRegexp.TARGET_UNIV_REGEXP, message="목표 대학 이름 형식이 올바르지 않습니다")
 		private String univ;
 		
-		@NotBlank(message="전공이 없어요")
-		@Pattern(regexp = StudentRegexp.TARGET_MAJOR_REGEXP, message="전공이 이상해요")
+		@NotBlank(message="목표 전공을 입력해 주세요")
+		@Pattern(regexp = StudentRegexp.TARGET_MAJOR_REGEXP, message="목표 전공 형식이 올바르지 않습니다")
 		private String major;
 		
-		@Min(value = 1, message = "순번은 1에서 3까지")
-		@Max(value = 3, message = "순번은 1에서 3까지")
+		@Min(value = 1, message = "지망 순위는 1 이상 3 이하이어야 합니다")
+		@Max(value = 3, message = "지망 순위는 1 이상 3 이하이어야 합니다")
 		private int ranking;
 		
 		private String hmac; // 유효성 검사용 hmac(미사용)

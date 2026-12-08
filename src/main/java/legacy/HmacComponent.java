@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
  * HMAC 해싱
  * 
  * 유일하게 이 클래스를 사용하던 대학 및 학과 검색 로직이 폐기되면서 같이 폐기됨
- * 활성화 하려면 pom.xml로 가라
+ * 활성화하려면 pom.xml의 컴파일 제외 설정 수정 필요
  */
 @Component
 public class HmacComponent {

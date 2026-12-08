@@ -142,14 +142,14 @@ public class StudentController {
 			if(inCharge) throw new CustomException(ErrorCodeEnum.NOT_YOUR_STUDENT);
 		}
 		
-		// 네비 바에게 여기가 어디고 나는 누구인지 알려줌
+		// 네비게이션 바 현재 메뉴 및 학생 식별번호 전달
 		model.addAttribute("studentMenu", "basic");
 		model.addAttribute("encStudentNo", encStudentNo);
 		
 		// 학생 기본 정보 조회
 		StudentVO.Detail detail = studentService.getStudentBasicInfo(studentNo);
 		
-		// 없어? 404로 가세요라
+		// 조회 결과 없을 시 404 반환
 		if(detail==null)
 			throw new CustomException(ErrorCodeEnum.CANNOT_FIND_STUDENT);
 		

@@ -18,7 +18,7 @@ public enum ErrorCodeEnum {
 	/**
 	 * MEMBER
 	 */
-	CANNOT_LOGIN(HttpStatus.INTERNAL_SERVER_ERROR, "MEMBER-001", "로그인이 안 되는데요"),
+	CANNOT_LOGIN(HttpStatus.INTERNAL_SERVER_ERROR, "MEMBER-001", "로그인에 실패했습니다"),
 	CANNOT_CREATE_MEMBER(HttpStatus.INTERNAL_SERVER_ERROR, "MEMBER-002", "새로운 회원을 생성할 수 없습니다"),
 	ID_IS_DUPLICATED(HttpStatus.BAD_REQUEST, "MEMBER-003", "이미 사용된 아이디입니다"),
 	NICKNAME_IS_DUPLICATED(HttpStatus.BAD_REQUEST, "MEMBER-004", "이미 사용된 닉네임입니다"),
@@ -54,14 +54,14 @@ public enum ErrorCodeEnum {
 	/**
 	 * RECORD
 	 */
-	RECORD_IS_EMPTY(HttpStatus.NOT_FOUND, "RECORD-001", "등록된 생기부가 없어요"),
+	RECORD_IS_EMPTY(HttpStatus.NOT_FOUND, "RECORD-001", "등록된 생기부가 없습니다"),
 	FAILED_CREATE_RECORD_GROUP(HttpStatus.INTERNAL_SERVER_ERROR, "RECORD-002", "생기부 그룹 생성에 실패했습니다"),
 	RECORD_ANALYZING(HttpStatus.BAD_REQUEST, "RECORD-002", "작업이 진행 중입니다"),
 	
 	/**
 	 * MOCK
 	 */
-	MOCK_IS_EMPTY(HttpStatus.NOT_FOUND, "MOCK-001", "등록된 모의고사가 없어요"),
+	MOCK_IS_EMPTY(HttpStatus.NOT_FOUND, "MOCK-001", "등록된 모의고사가 없습니다"),
 	FAILED_CREATE_MOCK_GROUP(HttpStatus.INTERNAL_SERVER_ERROR, "MOCK-002", "모의고사 그룹 생성에 실패했습니다"),
 	
 	/**
@@ -81,7 +81,7 @@ public enum ErrorCodeEnum {
 	FAILED_UPDATE_CONSULTANT_ORG_NO(HttpStatus.INTERNAL_SERVER_ERROR, "ORG-005", "컨설턴트를 생성된 조직에 삽입하는데 실패했습니다"),
 	FAILED_UPDATE_ORG_NAME(HttpStatus.INTERNAL_SERVER_ERROR, "ORG-006", "조직 이름 변경에 실패했습니다"),
 	FAILED_UPDATE_ORG_STATUS(HttpStatus.INTERNAL_SERVER_ERROR, "ORG-007", "조직 상태값 변경에 실패했습니다"),
-	NO_ORG_LEADER(HttpStatus.INTERNAL_SERVER_ERROR, "ORG-008", "조직 리더가 없어요"),
+	NO_ORG_LEADER(HttpStatus.INTERNAL_SERVER_ERROR, "ORG-008", "조직 리더가 없습니다"),
 	FAILED_UPDATE_ORG_LEADER(HttpStatus.INTERNAL_SERVER_ERROR, "ORG-009", "조직 대표 변경에 실패했습니다"),
 	FAILED_DELETE_OLD_ORG_LEADER_ROLE(HttpStatus.INTERNAL_SERVER_ERROR, "ORG-010", "조직 기존 대표 권한 삭제에 실패했습니다"),
 	
@@ -91,7 +91,7 @@ public enum ErrorCodeEnum {
 	/**
 	 * FILE
 	 */
-	REQUEST_FILE_NOT_FOUND(HttpStatus.BAD_REQUEST, "FILE-001", "저장 요청한 파일이 없어요"),
+	REQUEST_FILE_NOT_FOUND(HttpStatus.BAD_REQUEST, "FILE-001", "저장 요청한 파일이 없습니다"),
 	FAILED_CREATE_FILE_INFO(HttpStatus.INTERNAL_SERVER_ERROR, "FILE-002", "파일 메타데이터 저장에 실패했습니다"),
 	FAILED_CREATE_FILE_HISTORY(HttpStatus.INTERNAL_SERVER_ERROR, "FILE-003", "파일 메타데이터 기록 저장에 실패했습니다"),
 	

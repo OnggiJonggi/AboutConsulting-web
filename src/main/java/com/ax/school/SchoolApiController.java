@@ -96,17 +96,17 @@ public class SchoolApiController {
 		@SuppressWarnings("unchecked") List<SchoolVO.Detail> cachedList
 			= (List<SchoolVO.Detail>) session.getAttribute("schoolSearchResult");
 
-		// 세션 만료면 가세요라
+		// 세션 만료 시 400 반환
 		if (cachedList == null) return ResponseEntity.badRequest().build();
 		
 		// schoolCode로 대상 schoolDetail찾기
 		SchoolVO.Detail target = cachedList
 				.stream() // 컬렉션 반복문
-				.filter(s -> s.getSchoolCode().equals(schoolCode)) // 찾아라
+				.filter(s -> s.getSchoolCode().equals(schoolCode)) // schoolCode 일치 항목 필터링
 				.findFirst() // 첫 번째 반환
-				.orElse(null); // 없으면 말고
+				.orElse(null); // 없으면 null 반환
 
-		// schoolDetail 없으면 가세요라
+		// 일치하는 학교 정보가 없으면 404 반환
 		if(target == null)
 			return ResponseEntity.notFound().build();
 		
@@ -118,7 +118,7 @@ public class SchoolApiController {
 			return ResponseEntity.status(409).build();
 		}
 
-		// 세션 파괴
+		// 세션 데이터 제거
 		session.removeAttribute("schoolSearchResult");
 		
 		return ResponseEntity.ok().build();

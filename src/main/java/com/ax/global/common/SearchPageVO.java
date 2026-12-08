@@ -4,7 +4,7 @@ import lombok.ToString;
 
 /**
  * 페이징이 필요한 검색 요청시 사용하는 VO
- * 이거 상속받아서 써라.
+ * 검색 VO에서 상속하여 사용
  */
 @ToString
 public class SearchPageVO {

@@ -77,7 +77,7 @@ public class ConsultantService{
 	 */
 	public void insertCharged(int consultantNo, Set<Integer> studentNos) {
 		
-		// 담당 컨설턴트가 이미 있다 자수합니다. 자수하고 광명찾자
+		// 이미 배정된 학생인지 확인
 		int isDupli = consultantMapper.selectIsInCharge(consultantNo, studentNos);
 		if(isDupli>0) throw new CustomException(ErrorCodeEnum.CONSULTANT_STUDENT_IS_DUPLICATED);
 		

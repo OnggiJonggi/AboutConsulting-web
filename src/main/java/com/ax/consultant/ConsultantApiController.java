@@ -96,7 +96,7 @@ public class ConsultantApiController {
 			studentNos.add(cryptoComponent.decrypt(item));
 		}
 		
-		// 식별번호 없어요? 없는데 왜 왔어요?
+		// 식별번호 누락 시 400 반환
 		if(consultantNo==0
 				|| studentNos==null
 				|| studentNos.isEmpty()
