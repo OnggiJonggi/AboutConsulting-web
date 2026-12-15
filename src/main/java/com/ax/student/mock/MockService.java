@@ -61,7 +61,7 @@ public class MockService {
 					FileInfoVO.InsertMapping insertMapping = FileInfoVO.InsertMapping.builder()
 							.target(RootSavePathEnum.MOCK_FILE)
 							.groupNo(groupNo)
-							.fileNo(groupNo).build();
+							.fileNo(fileNo).build();
 					fileMapper.insertMapping(insertMapping);
 				}
 			);
